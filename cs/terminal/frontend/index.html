@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Linux terminal</title>
+    <script type="module" src="./scripts/terminal.js"></script>
+  </head>
+  <body>
+    <button id="settings-button" class="settings-button" type="button"
+      aria-label="Settings" popovertarget="terminal-settings">
+      <span aria-hidden="true">⚙︎</span>
+    </button>
+    <div id="terminal-settings" class="settings-panel" popover>
+      <label class="setting">
+        Text color
+        <input id="text-color" type="color" value="#ffffff">
+      </label>
+      <label class="setting">
+        Border color
+        <input id="border-color" type="color" value="#ffffff">
+      </label>
+      <div class="setting">
+        <label for="font-family">Font</label>
+        <div class="setting-select">
+          <select id="font-family">
+            <option value="default" selected>Default</option>
+            <option value="courier-prime">Courier Prime (serif)</option>
+            <option value="ibm-plex-mono">IBM Plex Mono (sans serif)</option>
+          </select>
+        </div>
+      </div>
+      <div class="setting">
+        <label for="font-size">Font size (px)</label>
+        <div class="font-size-control">
+          <input id="font-size" type="number" min="10" max="28" step="1" value="15">
+          <div class="font-size-steps">
+            <button id="increase-font-size" type="button" aria-label="Increase font size"></button>
+            <button id="decrease-font-size" type="button" aria-label="Decrease font size"></button>
+          </div>
+        </div>
+      </div>
+      <div class="setting">
+        <label for="window-size">Window size</label>
+        <div class="setting-select">
+          <select id="window-size">
+            <option value="small">Small</option>
+            <option value="default" selected>Default</option>
+            <option value="medium">Medium</option>
+            <option value="large">Large</option>
+          </select>
+        </div>
+      </div>
+      <button id="reset-settings" type="button">Reset settings</button>
+      <button id="reset-session" type="button">Reset session</button>
+    </div>
+
+    <main class="workbook">
+      <section class="console" aria-label="Linux session">
+        <div id="terminal" role="region" aria-label="Linux terminal" aria-describedby="terminal-help"></div>
+        <p id="status" class="status" role="status">Loading Linux…</p>
+      </section>
+
+      <p id="terminal-help" class="visually-hidden">Press Shift+Tab to move to Settings.</p>
+      <noscript>Enable JavaScript to start the Linux terminal.</noscript>
+    </main>
+  </body>
+</html>

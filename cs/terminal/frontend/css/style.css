@@ -1,0 +1,252 @@
+@font-face {
+  font-family: "Workbook Default";
+  src: local("Consolas"), local("Liberation Mono"), url("/fonts/LiberationMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Workbook Default";
+  src: local("Consolas Bold"), local("Liberation Mono Bold"), url("/fonts/LiberationMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: Consolas, "Liberation Mono", monospace;
+  color: #fff;
+  background: #000;
+  --settings-offset: clamp(0.75rem, 3vw, 1.5rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100svh;
+  margin: 0;
+  padding: 4.75rem 1rem;
+  place-items: center;
+}
+
+.workbook {
+  width: min(100%, var(--terminal-width, 52rem));
+}
+
+.workbook[data-window-size="small"] {
+  --terminal-width: 42rem;
+  --terminal-height: 27rem;
+}
+
+.workbook[data-window-size="medium"] {
+  --terminal-width: 62rem;
+  --terminal-height: 37rem;
+}
+
+.workbook[data-window-size="large"] {
+  --terminal-width: 72rem;
+  --terminal-height: 42rem;
+}
+
+.console {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  block-size: var(--terminal-height, 33rem);
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  border: 1px solid #fff;
+}
+
+#terminal {
+  overflow: hidden;
+}
+
+#terminal .xterm {
+  width: max-content;
+  cursor: text;
+}
+
+.status {
+  position: absolute;
+  inset: 100% 0 auto;
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.visually-hidden,
+.status[data-state="ready"] {
+  position: absolute;
+  inset: auto;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+button {
+  color: inherit;
+  background: #000;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+.setting :is(input, select):focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 3px;
+}
+
+.settings-button {
+  position: fixed;
+  z-index: 1;
+  inset: var(--settings-offset) var(--settings-offset) auto auto;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  place-items: center;
+  font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+  font-size: 1.75rem;
+  font-variant-emoji: text;
+  line-height: 1;
+}
+
+.settings-button:hover,
+.settings-button:open {
+  background: #1a1a1a;
+}
+
+.settings-panel {
+  position: fixed;
+  inset: calc(var(--settings-offset) + 3.125rem) var(--settings-offset) auto auto;
+  margin: 0;
+  padding: 0.25rem;
+  min-width: 13rem;
+  max-width: calc(100vw - 2 * var(--settings-offset));
+  max-height: calc(100svh - var(--settings-offset) - 3.875rem);
+  overflow: auto;
+  border: 1px solid #fff;
+  color: inherit;
+  background: #000;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.45rem 0.85rem;
+}
+
+.setting :is(input, select) {
+  min-width: 0;
+  height: 2rem;
+  border: 1px solid #888;
+  color: inherit;
+  background: #000;
+  font: inherit;
+}
+
+.setting input[type="color"] {
+  width: 2.75rem;
+  padding: 0.125rem;
+  cursor: pointer;
+}
+
+.setting-select,
+.font-size-control {
+  position: relative;
+  min-width: 0;
+}
+
+.setting-select select,
+.font-size-control input {
+  display: block;
+  width: 100%;
+  padding-inline: 0.4rem 1.65rem;
+}
+
+.setting-select select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.setting-select::after,
+.font-size-steps button::after {
+  width: 0.35rem;
+  height: 0.35rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+  content: "";
+}
+
+.setting-select::after {
+  position: absolute;
+  inset-block-start: 0.72rem;
+  inset-inline-end: 0.6rem;
+}
+
+.font-size-control {
+  width: 4.5rem;
+  flex: none;
+}
+
+.font-size-control input {
+  appearance: textfield;
+}
+
+.font-size-control input::-webkit-inner-spin-button,
+.font-size-control input::-webkit-outer-spin-button {
+  appearance: none;
+}
+
+.font-size-steps {
+  position: absolute;
+  inset: 1px 1px 1px auto;
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  width: 1.35rem;
+  border-inline-start: 1px solid #888;
+}
+
+.font-size-steps button {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  place-items: center;
+}
+
+.font-size-steps button + button {
+  border-top: 1px solid #888;
+}
+
+#increase-font-size::after {
+  transform: rotate(225deg);
+}
+
+#reset-settings,
+#reset-session {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 0;
+  border-top: 1px solid #555;
+  text-align: left;
+}
+
+.settings-panel button:hover {
+  background: #1a1a1a;
+}
+
+.settings-panel button:focus-visible {
+  outline-offset: -2px;
+}
